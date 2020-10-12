@@ -29,15 +29,15 @@ redirect to home.html
 Example Response body
 ```json
 {
-  "organization": "Wibase", 
-  "org_id": "dfjskgjhwio", 
+  "organization": "Wibase",
+  "org_id": "dfjskgjhwio",
   "org_email": "wibase_paas0@wibase.com",
-  "admin_name": "sung_liu", 
-  "status": 1, 
-  "trial_period_start": "2018-12-19 09:26:03.478039", 
+  "admin_name": "sung_liu",
+  "status": 1,
+  "trial_period_start": "2018-12-19 09:26:03.478039",
   "trial_period_end": "2018-12-19 09:26:03.478039",
-  "created_at": "2018-12-19 09:26:03.478039", 
-  "updated_at": "2018-12-19 09:26:03.478039", 
+  "created_at": "2018-12-19 09:26:03.478039",
+  "updated_at": "2018-12-19 09:26:03.478039",
   "licenses_expired": 0
 }
 ```
@@ -64,8 +64,8 @@ Example Response body
     [
       {
         "org_id": "dfjskgjhwio",
-        "display_name": "SUNG"
-        "user_id": "da7f69fe-3834-47d8-b1f5-9801c04a7279"
+        "display_name": "SUNG",
+        "user_id": "da7f69fe-3834-47d8-b1f5-9801c04a7279",
         "tenant_name": "Wibase",
         "user_principal_name": "SUNG@t3cloud003outlook.onmicrosoft.com",
         "status": 1, 
@@ -76,8 +76,8 @@ Example Response body
       },
       {
         "org_id": "dfjskgjhwio",
-        "display_name": "Steven_Chen@Wibase.com"
-        "user_id": "41dbb9ed-78a9-4b17-bf0d-36f515288ae6"
+        "display_name": "Steven_Chen@Wibase.com",
+        "user_id": "41dbb9ed-78a9-4b17-bf0d-36f515288ae6",
         "tenant_name": "Wibase",
         "user_principal_name": "Steven_Chen_Wibase.com#EXT#@t3cloud003outlook.onmicrosoft.com",
         "status": 1, 
@@ -107,8 +107,8 @@ Example Response body
 ```json
 {
   "org_id": "dfjskgjhwio",
-  "display_name": "SUNG"
-  "user_id": "da7f69fe-3834-47d8-b1f5-9801c04a7279"
+  "display_name": "SUNG",
+  "user_id": "da7f69fe-3834-47d8-b1f5-9801c04a7279",
   "tenant_name": "Wibase",
   "user_principal_name": "SUNG@t3cloud003outlook.onmicrosoft.com",
   "status": 1, 
