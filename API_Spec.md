@@ -130,14 +130,14 @@ Response body
   "message": "ok"
 }
 ```
-```
-
 
 **03-01** Retrieve all devices basic information and device connection information from Azure IoT Hub.
 
 ```
 [GET] /v1/devices?limit=10&sort_by=created_at
 ```
+
+
 Example Response body
 ```json
 {
