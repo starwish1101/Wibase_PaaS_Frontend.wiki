@@ -2,7 +2,7 @@
 - origin[development]: `http://api.paas.wibase.cloud/api`
 
 ## Overview
-**01-01** login and redirect to Azure for Oauth 2.0
+**01-01** login and redirect to Azure for Oauth 2.0.
 ```
 [GET] /login
 ```
@@ -22,11 +22,11 @@ Example Response body
 redirect to home.html
 ```
 
-**02-01** Get Organization  information from PaaS
+**02-01** Get Organization information from PaaS.
 ```
 [GET] /api/v1/me/
 ```
-Response body  
+Example Response body
 ```json
 {
   "organization": "Wibase", 
@@ -42,12 +42,103 @@ Response body
 }
 ```
 
-**03-01** Retrieve all devices basic information and device connection information from Azure IoT Hub
+**02-02** Get all user account of the organization information from PaaS.
+```
+[GET] /api/v1/orgs/:org_id/user?limit=10
+```
+Example Response body
+```json
+{
+  "paging": 
+    {
+      "after_cursor": "XdjopSK4",
+      "before_cursor": null,
+      "next_link": "https://api.paas.wibase.cloud/api/v1/orgs?limit=10&afterCursor=XdjopSK4",
+      "previous_link": null
+    },
+  "metadata": 
+    {
+      "total": 2
+    },
+  "data":
+    [
+      {
+        "org_id": "dfjskgjhwio",
+        "display_name": "SUNG"
+        "user_id": "da7f69fe-3834-47d8-b1f5-9801c04a7279"
+        "tenant_name": "Wibase",
+        "user_principal_name": "SUNG@t3cloud003outlook.onmicrosoft.com",
+        "status": 1, 
+        "trial_period_start": "2018-12-19 09:26:03.478039", 
+        "trial_period_end": "2018-12-19 09:26:03.478039",
+        "created_at": "2018-12-19 09:26:03.478039",
+        "licenses_expired": 0
+      },
+      {
+        "org_id": "dfjskgjhwio",
+        "display_name": "Steven_Chen@Wibase.com"
+        "user_id": "41dbb9ed-78a9-4b17-bf0d-36f515288ae6"
+        "tenant_name": "Wibase",
+        "user_principal_name": "Steven_Chen_Wibase.com#EXT#@t3cloud003outlook.onmicrosoft.com",
+        "status": 1, 
+        "trial_period_start": "2018-12-19 09:26:03.478039", 
+        "trial_period_end": "2018-12-19 09:26:03.478039",
+        "created_at": "2018-12-19 09:26:03.478039",
+        "licenses_expired": 0
+      }
+    ]
+}
+```
+
+**02-03** Register new user into Organization.
+```
+[POST] /api/v1/orgs/:org_id/user/
+```
+
+Example Request Body
+```json
+{
+  "display_name":"SUNG",
+  "init_pwd":"12345678"
+}
+```
+
+Example Response body
+```json
+{
+  "org_id": "dfjskgjhwio",
+  "display_name": "SUNG"
+  "user_id": "da7f69fe-3834-47d8-b1f5-9801c04a7279"
+  "tenant_name": "Wibase",
+  "user_principal_name": "SUNG@t3cloud003outlook.onmicrosoft.com",
+  "status": 1, 
+  "trial_period_start": "2018-12-19 09:26:03.478039", 
+  "trial_period_end": "2018-12-19 09:26:03.478039",
+  "created_at": "2018-12-19 09:26:03.478039",
+  "licenses_expired": 0
+}
+```
+
+**02-04** Delete user from Organization.
+```
+[DELETE] /api/v1/orgs/:org_id/user/:user_id
+```
+
+Response body  
+```json
+{
+  "message": "ok"
+}
+```
+```
+
+
+**03-01** Retrieve all devices basic information and device connection information from Azure IoT Hub.
 
 ```
-[GET] /v1/devices/
+[GET] /v1/devices?limit=10&sort_by=created_at
 ```
-Example Response body  
+Example Response body
 ```json
 {
   "paging": 
@@ -59,7 +150,7 @@ Example Response body
     },
   "metadata": 
     {
-      "total": 14
+      "total": 2
     },
   "data":
     [
@@ -116,7 +207,7 @@ Example Response body
     ]
 }
 ```
-**03-02** Create a device to IOT Hub and database
+**03-02** Enroll a device to IOT Hub and database.
 ```
 [POST] /v1/devices/
 ```
@@ -132,7 +223,6 @@ Example Request Body
   "serial_number": "sn000001",
   "lat": -90,
   "lng": 0,
-  "hostname": "SungIoTHub.azure-devices.net",
   "enable": true,
   "labels": 
     [ 
@@ -148,7 +238,7 @@ Example Request Body
 }
 ```
 
-Example Response body  
+Example Response body
 ```json
 {
   "data":
@@ -184,12 +274,12 @@ Example Response body
 }
 ```
 
-**04-01** Retrieve a devices basic information and device connection information from Azure IoT Hub
+**04-01** Retrieve a device basic information and device connection information from Azure IoT Hub.
 
 ```
 [GET] /v1/devices/:iamdeivceid/
 ```
-Example Response body  
+Example Response body
 ```json
 {
   "data":
@@ -229,7 +319,80 @@ Example Response body
 }
 ```
 
-**05-01** Retrieve a devices real time data with label key and value from Azure storage account
+**04-02** Modify a device basic information.
+
+```
+[POST] /v1/devices/:iamdeivceid/
+```
+
+Example Request Body
+```json
+{
+  "device_id": "iamdeivceid",
+  "name": "new device name",
+  "model_name": "new TX2",
+  "description": "new wibase devices use for PaaS",
+  "serial_number": "newsn000001",
+  "lat": -90,
+  "lng": 0,
+  "enable": false,
+}
+```
+
+Example Response body
+```json
+{
+  "data":
+    {
+      "device_id": "iamdeivceid",
+      "name": "new device name",
+      "serial_number": "newsn000001",
+      "primary_key": "qweasdzxc",
+      "secondary_key": "zxcasdqwe",
+      "is_edge": true,
+      "connection_state": 1,
+      "last_activity_time": "2020-09-09T08:00:00+08:00",
+      "created_at": "2020-09-09T08:00:00+08:00",
+      "updated_at": "2020-09-09T08:00:00+08:00",
+      "model_name": "new TX2",
+      "description": "new wibase devices use for PaaS",
+      "lat": "-90.000000",
+      "lng": "0.000000",
+      "hostname": "SungIoTHub.azure-devices.net",
+      "enable": false,
+      "labels": 
+        [
+          {
+            "key": "SmartFactory",
+            "value": true
+          },
+          {
+            "key": "FOTA",
+            "value": true
+          },
+          {
+            "key": "ota_version",
+            "value": 1
+          }
+        ],
+    }
+}
+```
+
+**04-03** Delete a device basic information and device connection from Azure IoT Hub.
+
+```
+[DELETE] /v1/devices/:iamdeivceid/
+```
+
+Response body  
+```json
+{
+  "message": "ok"
+}
+```
+
+**05-01** Retrieve a device real time data with label key and value from Azure storage account
 
 ```
 [GET] /v1/devices/:iamdeivceid/data/:iamlabelkey/
@@ -249,5 +412,38 @@ Example Response body
       "key": "iamlabelkey",
       "value": "iamlabelvalue"
     }
+}
+```
+
+**06-01** Update a device existing label by key or create a new one if it doesn't exist.
+
+```
+[GET] /v1/devices/:iamdeivceid/labels/:iamlabelkey/
+```
+
+Example Request Body
+```json
+{
+  "value": "new value"
+}
+```
+
+Example Response body  
+```json
+{
+  "message": "ok"
+}
+```
+
+**06-02** Delete a device existing label and key.
+
+```
+[DELETE] /v1/devices/:iamdeivceid/labels/:iamlabelkey/
+```
+
+Response body  
+```json
+{
+  "message": "ok"
 }
 ```
