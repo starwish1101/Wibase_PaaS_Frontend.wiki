@@ -42,7 +42,7 @@ Example Response body
 }
 ```
 
-**02-02** Get all user account of the organization information from PaaS.
+**02-02** Get all user account information of the organization information from PaaS.
 ```
 [GET] /api/v1/orgs/:org_id/user?limit=10
 ```
