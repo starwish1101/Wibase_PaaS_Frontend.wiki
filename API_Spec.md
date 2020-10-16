@@ -38,7 +38,8 @@ Example Response body
   "trial_period_end": "2018-12-19 09:26:03.478039",
   "created_at": "2018-12-19 09:26:03.478039",
   "updated_at": "2018-12-19 09:26:03.478039",
-  "licenses_expired": 0
+  "licenses_expired": 0,
+  "is_active":true
 }
 ```
 
@@ -68,11 +69,11 @@ Example Response body
         "user_id": "da7f69fe-3834-47d8-b1f5-9801c04a7279",
         "tenant_name": "Wibase",
         "user_principal_name": "SUNG@t3cloud003outlook.onmicrosoft.com",
-        "status": 1, 
-        "trial_period_start": "2018-12-19 09:26:03.478039", 
+        "status": 1,
+        "trial_period_start": "2018-12-19 09:26:03.478039",
         "trial_period_end": "2018-12-19 09:26:03.478039",
         "created_at": "2018-12-19 09:26:03.478039",
-        "licenses_expired": 0
+        "licenses_expired": 0,
       },
       {
         "org_id": "dfjskgjhwio",
@@ -80,7 +81,7 @@ Example Response body
         "user_id": "41dbb9ed-78a9-4b17-bf0d-36f515288ae6",
         "tenant_name": "Wibase",
         "user_principal_name": "Steven_Chen_Wibase.com#EXT#@t3cloud003outlook.onmicrosoft.com",
-        "status": 1, 
+        "status": 1,
         "trial_period_start": "2018-12-19 09:26:03.478039", 
         "trial_period_end": "2018-12-19 09:26:03.478039",
         "created_at": "2018-12-19 09:26:03.478039",
@@ -164,6 +165,7 @@ Example Response body
         "last_activity_time": "2020-09-09T08:00:00+08:00",
         "created_at": "2020-09-09T08:00:00+08:00",
         "updated_at": "2020-09-09T08:00:00+08:00",
+        "pro_type": "aibox",
         "model_name": "TX2",
         "description": "test device description",
         "serial_number": "00000000",
@@ -189,6 +191,7 @@ Example Response body
         "last_activity_time": "2020-09-09T08:00:00+08:00",
         "created_at": "2020-09-09T08:00:00+08:00",
         "updated_at": "2020-09-09T08:00:00+08:00",
+        "pro_type": "aibox",
         "model_name": "TX2",
         "description": "test device description",
         "serial_number": "00000001",
@@ -218,6 +221,7 @@ Example Request Body
   "device_id": "deviceId001",
   "name": "device name 1",
   "is_edge": true,
+  "pro_type": "aibox",
   "model_name": "TX2",
   "description": "wibase devices use for PaaS",
   "serial_number": "sn000001",
@@ -252,6 +256,7 @@ Example Response body
       "last_activity_time": "2020-09-09T08:00:00+08:00",
       "created_at": "2020-09-09T08:00:00+08:00",
       "updated_at": "2020-09-09T08:00:00+08:00",
+      "pro_type": "aibox",
       "model_name": "TX2",
       "description": "wibase devices use for PaaS",
       "serial_number": "sn000001",
@@ -293,6 +298,7 @@ Example Response body
       "last_activity_time": "2020-09-09T08:00:00+08:00",
       "created_at": "2020-09-09T08:00:00+08:00",
       "updated_at": "2020-09-09T08:00:00+08:00",
+      "pro_type": "handheld",
       "model_name": "TX2",
       "description": "test device description",
       "serial_number": "00000000",
@@ -330,6 +336,7 @@ Example Request Body
 {
   "device_id": "iamdeivceid",
   "name": "new device name",
+  "pro_type": "handheld",
   "model_name": "new TX2",
   "description": "new wibase devices use for PaaS",
   "serial_number": "newsn000001",
@@ -354,6 +361,7 @@ Example Response body
       "last_activity_time": "2020-09-09T08:00:00+08:00",
       "created_at": "2020-09-09T08:00:00+08:00",
       "updated_at": "2020-09-09T08:00:00+08:00",
+      "pro_type": "handheld",
       "model_name": "new TX2",
       "description": "new wibase devices use for PaaS",
       "lat": "-90.000000",
