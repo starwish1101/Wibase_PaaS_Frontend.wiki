@@ -2,7 +2,7 @@
 - origin[development]: `http://api.paas.wibase.cloud/api`
 
 ## Overview
-### **01-01** login and redirect to Azure for Oauth 2.0
+### **01-01** login and redirect to Azure for Oauth 2.0.
 ```
 [GET] /login
 ```
@@ -12,7 +12,7 @@ Action item:
 - Callback to get access token
 - Redirect to index.html
 
-### **01-02** logout and redirect to PaaS home page
+### **01-02** logout and redirect to PaaS home page.
 ```
 [GET] /logout
 ```
@@ -20,16 +20,73 @@ Action item:
 Action item:
 - clear session and redirect to home.html
 
-### **02-01** Get Organization  information from PaaS
+### **02-01** Get Organization information from PaaS.
 ```
-[GET] /api/v1/me/
+[GET] /api/v1/org/
 ```
 Action item:
 - Check the access token exist at session cookie
 - Get organization information from azure by access token
 - Get organization information from database
 - Update information to database
+(if OOBE, than insert created_at, status, org_id, organization, licenses_expired... to database, ref the database table)
+
+### **02-02** Get user information from PaaS.
+```
+[GET] /api/v1/me/
+```
+Action item:
+- Check the access token exist at session cookie
+- Get user information from azure by access token
+- Get user information from database
+- Update information to database
+- Replace "last_login_date"
+(if OOBE, than insert created_at, org_id, organization... to database, ref the database table)
+
+**02-03** Get all user account information of the organization information from PaaS.
+```
+[GET] /api/v1/orgs/:org_id/user?limit=10
+```
+Action item:
+- Check the access token exist at session cookie
+- Get organization information from azure by access token
+- Get organization information from database
+- Get all user information from database
 (if OOBE, than insert created_at, status, org_mail, org_id, organization... to database, ref the database table)
+
+**02-04** Register new user into Organization.
+```
+[POST] /api/v1/orgs/:org_id/user/
+```
+Action item:
+- Check the access token exist at session cookie
+- Get organization information from azure by access token
+- Get organization information from database
+- Create user at Azure AAD org_id's group
+- Save user info into db without pwd that from Azure
+
+**02-05** Update user info.
+```
+[POST] /api/v1/orgs/:org_id/user/:user_id
+```
+Action item:
+- Check the access token exist at session cookie
+- Get organization information from azure by access token
+- Get organization information from database
+- Update user info to Azure AAD
+- Save user info into db
+- Update "is_active" value to "true"
+
+**02-06** Delete user from Organization.
+```
+[DELETE] /api/v1/orgs/:org_id/user/:user_id
+```
+Action item:
+- Check the access token exist at session cookie
+- Get organization information from azure by access token
+- Get organization information from database
+- Delete user info from Azure AAD
+- Delete user info from db
 
 ### **03-01** Retrieve all devices basic information and device connection information from Azure IoT Hub
 
@@ -47,7 +104,7 @@ Action item:
 - Combine & format the devices information 
 - Return json format
 
-### **03-02** Create a device to IOT Hub and database
+### **03-02** Enroll a device to IOT Hub and database
 ```
 [POST] /v1/devices/
 ```
@@ -71,10 +128,36 @@ Action item:
 - Get org_id information from azure by access token
 - Check the org status and licenses
 - Check IoT Hub and device exist from IoT Hub
-- Get the device device name, model_name,  description, serial_number and labels key and value from database
+- Get the device device name, model_name, description, serial_number and labels key and value from database
 - Return json format
 
-### **05-01** Retrieve a devices real time data with label key and value from Azure storage account
+### **04-02** Modify a device basic information.
+
+```
+[POST] /v1/devices/:iamdeivceid/
+```
+Action item:
+- Check the access token exist at session cookie
+- Get org_id information from azure by access token
+- Check the org status and licenses
+- Check IoT Hub and device exist from IoT Hub
+- 'Update the device device name, model_name, description, serial_number from database'
+- Return json format
+
+### **04-03** Delete a device basic information and device connection from Azure IoT Hub.
+
+```
+[DELETE] /v1/devices/:iamdeivceid/
+```
+Action item:
+- Check the access token exist at session cookie
+- Get org_id information from azure by access token
+- Check the org status and licenses
+- Check IoT Hub and device exist from IoT Hub
+- 'Delete from Azure IoT Hub and delete device/labels from database'
+- Return json format
+
+### **05-01** Retrieve a devices real time data with label key and value from Azure storage account.
 
 ```
 [GET] /v1/devices/:iamdeivceid/data/:iamlabelkey/
@@ -85,6 +168,32 @@ Action item:
 - Check the org status and licenses
 - Check IoT Hub and device exist from IoT Hub
 - Check label key iamlabelkey exist from database
-- Get the device label key iamlabelkey and label value
-- Get the device's bolb object in the storage account container
+- 'Get the device label key iamlabelkey and label value'
+- 'Get the device's bolb object in the storage account container'
+- Return json format
+
+### **06-01** Update a device existing label by key or create a new one if it doesn't exist.
+
+```
+[POST] /v1/devices/:iamdeivceid/labels/:iamlabelkey/
+```
+Action item:
+- Check the access token exist at session cookie
+- Get org_id information from azure by access token
+- Check the org status and licenses
+- Check IoT Hub and device exist from IoT Hub
+- 'Update/Insert new key and value to database'
+- Return json format
+
+### **06-02** Delete a device existing label and key.
+
+```
+[DELETE] /v1/devices/:iamdeivceid/labels/:iamlabelkey/
+```
+Action item:
+- Check the access token exist at session cookie
+- Get org_id information from azure by access token
+- Check the org status and licenses
+- Check IoT Hub and device exist from IoT Hub
+- 'Delete label key and value from labels table of database'
 - Return json format
