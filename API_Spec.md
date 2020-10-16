@@ -36,7 +36,7 @@ Example Response body
   "trial_period_end": "2018-12-19 09:26:03.478039",
   "created_at": "2018-12-19 09:26:03.478039",
   "updated_at": "2018-12-19 09:26:03.478039",
-  "licenses_expired": 0,
+  "licenses_expired": false,
   "licenses":"IAmLicensesAfterYouImport"
 }
 ```
@@ -192,7 +192,7 @@ Example Response body
         "primary_key": "qweasdzxc",
         "secondary_key": "zxcasdqwe",
         "is_edge": true,
-        "connection_state": 1,
+        "connection_state": "offline",
         "last_activity_time": "2020-09-09T08:00:00+08:00",
         "created_at": "2020-09-09T08:00:00+08:00",
         "updated_at": "2020-09-09T08:00:00+08:00",
@@ -218,7 +218,7 @@ Example Response body
         "primary_key": "qweasdzxc",
         "secondary_key": "zxcasdqwe",
         "is_edge": true,
-        "connection_state": 1,
+        "connection_state": "connected",
         "last_activity_time": "2020-09-09T08:00:00+08:00",
         "created_at": "2020-09-09T08:00:00+08:00",
         "updated_at": "2020-09-09T08:00:00+08:00",
@@ -284,7 +284,7 @@ Example Response body
       "primary_key": "qweasdzxc",
       "secondary_key": "zxcasdqwe",
       "is_edge": true,
-      "connection_state": 1,
+      "connection_state": "connected",
       "last_activity_time": "2020-09-09T08:00:00+08:00",
       "created_at": "2020-09-09T08:00:00+08:00",
       "updated_at": "2020-09-09T08:00:00+08:00",
@@ -326,7 +326,7 @@ Example Response body
       "primary_key": "qweasdzxc",
       "secondary_key": "zxcasdqwe",
       "is_edge": true,
-      "connection_state": 1,
+      "connection_state": "connected",
       "last_activity_time": "2020-09-09T08:00:00+08:00",
       "created_at": "2020-09-09T08:00:00+08:00",
       "updated_at": "2020-09-09T08:00:00+08:00",
@@ -370,11 +370,12 @@ Example Request Body
   "name": "new device name",
   "pro_type": "handheld",
   "model_name": "new TX2",
+  "is_edge": false,
   "description": "new wibase devices use for PaaS",
   "serial_number": "newsn000001",
   "lat": -90,
   "lng": 0,
-  "enable": false,
+  "enable": true,
 }
 ```
 
@@ -388,8 +389,8 @@ Example Response body
       "serial_number": "newsn000001",
       "primary_key": "qweasdzxc",
       "secondary_key": "zxcasdqwe",
-      "is_edge": true,
-      "connection_state": 1,
+      "is_edge": false,
+      "connection_state": "connected",
       "last_activity_time": "2020-09-09T08:00:00+08:00",
       "created_at": "2020-09-09T08:00:00+08:00",
       "updated_at": "2020-09-09T08:00:00+08:00",
@@ -399,7 +400,7 @@ Example Response body
       "lat": "-90.000000",
       "lng": "0.000000",
       "hostname": "SungIoTHub.azure-devices.net",
-      "enable": false,
+      "enable": true,
       "labels": 
         [
           {
