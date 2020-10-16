@@ -28,8 +28,8 @@ Action item:
 - Check the access token exist at session cookie
 - Get organization information from azure by access token
 - Get organization information from database
-- Update information to database
-(if OOBE, than insert created_at, status, org_id, organization, licenses_expired... to database, ref the database table)
+- `Update information to database`
+`(if OOBE, than insert created_at, status, org_id, organization, licenses_expired... to database, ref the database table)`
 
 ### **02-02** Get user information from PaaS.
 ```
@@ -39,9 +39,9 @@ Action item:
 - Check the access token exist at session cookie
 - Get user information from azure by access token
 - Get user information from database
-- Update information to database
-- Replace "last_login_date"
-(if OOBE, than insert created_at, org_id, organization... to database, ref the database table)
+- `Update information to database`
+- `Replace "last_login_date"`
+`(if OOBE, than insert created_at, org_id, organization... to database, ref the database table)`
 
 **02-03** Get all user account information of the organization information from PaaS.
 ```
@@ -51,8 +51,8 @@ Action item:
 - Check the access token exist at session cookie
 - Get organization information from azure by access token
 - Get organization information from database
-- Get all user information from database
-(if OOBE, than insert created_at, status, org_mail, org_id, organization... to database, ref the database table)
+- `Get all user information from database
+(if OOBE, than insert created_at, status, org_mail, org_id, organization... to database, ref the database table)`
 
 **02-04** Register new user into Organization.
 ```
@@ -62,8 +62,8 @@ Action item:
 - Check the access token exist at session cookie
 - Get organization information from azure by access token
 - Get organization information from database
-- Create user at Azure AAD org_id's group
-- Save user info into db without pwd that from Azure
+- `Create user at Azure AAD org_id's group`
+- `Save user info into db without pwd that from Azure`
 
 **02-05** Update user info.
 ```
@@ -73,9 +73,9 @@ Action item:
 - Check the access token exist at session cookie
 - Get organization information from azure by access token
 - Get organization information from database
-- Update user info to Azure AAD
-- Save user info into db
-- Update "is_active" value to "true"
+- `Update user info to Azure AAD`
+- `Save user info into db`
+- `Update "is_active" value to "true"`
 
 **02-06** Delete user from Organization.
 ```
@@ -85,8 +85,8 @@ Action item:
 - Check the access token exist at session cookie
 - Get organization information from azure by access token
 - Get organization information from database
-- Delete user info from Azure AAD
-- Delete user info from db
+- `Delete user info from Azure AAD`
+- `Delete user info from db`
 
 ### **03-01** Retrieve all devices basic information and device connection information from Azure IoT Hub
 
@@ -95,13 +95,13 @@ Action item:
 ```
 Action item:
 - Check the access token exist at session cookie
-- Get org_id information from azure by access token
-- Get IoT Hub resource by org_id
-- Get all devices from IoT Hub of org by access token
-- Get device name, model_name,  description, serial_number, lat, lng...from databse, ref the database table)
-(If OOBE, than insert name, device_id, primary_key, secondary_key, model_name... to database, ref the database table)
-- Get every device labels key & value from database
-- Combine & format the devices information 
+- Get organization information from azure by access token
+- `Get IoT Hub resource by org_id`
+- `Get all devices from IoT Hub of org by access token`
+- `Get device name, model_name,  description, serial_number, lat, lng...from databse, ref the database table)
+(If OOBE, than insert name, device_id, primary_key, secondary_key, model_name... to database, ref the database table)`
+- `Get every device labels key & value from database`
+- `Combine & format the devices information`
 - Return json format
 
 ### **03-02** Enroll a device to IOT Hub and database
@@ -110,12 +110,12 @@ Action item:
 ```
 Action item:
 - Check the access token exist at session cookie
-- Get org_id information from azure by access token
-- Check the org status and licenses
-- Check IoT Hub exist, than create device and get device information back to insert database
-- If IoT Hub not exist, get licenses information to create a new IoT Hub and get device information back to insert database
-- Setting device IoT Hub --> SA --> Function(validate topic) --> bolb object with label(label key same as mqtt topic)
-- Insert the device post data "labels" to database
+- Get organization information from azure by access token
+- `Check the org status and licenses`
+- `Check IoT Hub exist, than create device and get device information back to insert database`
+- `If IoT Hub not exist, get licenses information to create a new IoT Hub and get device information back to insert database`
+- `Setting device IoT Hub --> SA --> Function(validate topic) --> bolb object with label(label key same as mqtt topic)`
+- `Insert the device post data "labels" to database`
 - Return json format
 
 ### **04-01** Retrieve a devices basic information and device connection information from Azure IoT Hub
@@ -125,10 +125,10 @@ Action item:
 ```
 Action item:
 - Check the access token exist at session cookie
-- Get org_id information from azure by access token
+- Get organization information from azure by access token
 - Check the org status and licenses
 - Check IoT Hub and device exist from IoT Hub
-- Get the device device name, model_name, description, serial_number and labels key and value from database
+- `Get the device device name, model_name, description, serial_number and labels key and value from database`
 - Return json format
 
 ### **04-02** Modify a device basic information.
@@ -138,10 +138,10 @@ Action item:
 ```
 Action item:
 - Check the access token exist at session cookie
-- Get org_id information from azure by access token
+- Get organization information from azure by access token
 - Check the org status and licenses
 - Check IoT Hub and device exist from IoT Hub
-- 'Update the device device name, model_name, description, serial_number from database'
+- `Update the device device name, model_name, description, serial_number from database`
 - Return json format
 
 ### **04-03** Delete a device basic information and device connection from Azure IoT Hub.
@@ -151,10 +151,10 @@ Action item:
 ```
 Action item:
 - Check the access token exist at session cookie
-- Get org_id information from azure by access token
+- Get organization information from azure by access token
 - Check the org status and licenses
 - Check IoT Hub and device exist from IoT Hub
-- 'Delete from Azure IoT Hub and delete device/labels from database'
+- `Delete from Azure IoT Hub and delete device/labels from database`
 - Return json format
 
 ### **05-01** Retrieve a devices real time data with label key and value from Azure storage account.
@@ -164,12 +164,12 @@ Action item:
 ```
 Action item:
 - Check the access token exist at session cookie
-- Get org_id information from azure by access token
+- Get organization information from azure by access token
 - Check the org status and licenses
 - Check IoT Hub and device exist from IoT Hub
 - Check label key iamlabelkey exist from database
-- 'Get the device label key iamlabelkey and label value'
-- 'Get the device's bolb object in the storage account container'
+- `Get the device label key iamlabelkey and label value`
+- `Get the device's bolb object in the storage account container`
 - Return json format
 
 ### **06-01** Update a device existing label by key or create a new one if it doesn't exist.
@@ -179,10 +179,10 @@ Action item:
 ```
 Action item:
 - Check the access token exist at session cookie
-- Get org_id information from azure by access token
+- Get organization information from azure by access token
 - Check the org status and licenses
 - Check IoT Hub and device exist from IoT Hub
-- 'Update/Insert new key and value to database'
+- `Update/Insert new key and value to database`
 - Return json format
 
 ### **06-02** Delete a device existing label and key.
@@ -192,7 +192,7 @@ Action item:
 ```
 Action item:
 - Check the access token exist at session cookie
-- Get org_id information from azure by access token
+- Get organization information from azure by access token
 - Check the org status and licenses
 - Check IoT Hub and device exist from IoT Hub
 - `Delete label key and value from labels table of database`
