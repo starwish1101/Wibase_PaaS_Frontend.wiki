@@ -460,7 +460,7 @@ Example Response body
 **06-01** Update a device existing label by key or create a new one if it doesn't exist.
 
 ```
-[GET] /v1/devices/:iamdeivceid/labels/:iamlabelkey/
+[POST] /v1/devices/:iamdeivceid/labels/:iamlabelkey/
 ```
 
 Example Request Body
