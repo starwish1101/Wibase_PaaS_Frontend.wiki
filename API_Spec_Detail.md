@@ -195,5 +195,5 @@ Action item:
 - Get org_id information from azure by access token
 - Check the org status and licenses
 - Check IoT Hub and device exist from IoT Hub
-- 'Delete label key and value from labels table of database'
+- `Delete label key and value from labels table of database`
 - Return json format
