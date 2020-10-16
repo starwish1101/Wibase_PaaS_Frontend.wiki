@@ -433,7 +433,7 @@ Response body
 }
 ```
 
-**05-01** Retrieve a device real time data with label key and value from Azure storage account
+**05-01** Retrieve a device real time data with label key and value from Azure storage account.
 
 ```
 [GET] /v1/devices/:iamdeivceid/data/:iamlabelkey/
