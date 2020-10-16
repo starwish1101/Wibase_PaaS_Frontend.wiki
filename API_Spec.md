@@ -31,7 +31,7 @@ Example Response body
 {
   "organization": "Wibase",
   "org_id": "dfjskgjhwio",
-  "status": “Wait import licenses”,
+  "status": "Wait import licenses",
   "trial_period_start": "2018-12-19 09:26:03.478039",
   "trial_period_end": "2018-12-19 09:26:03.478039",
   "created_at": "2018-12-19 09:26:03.478039",
