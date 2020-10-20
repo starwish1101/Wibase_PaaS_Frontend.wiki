@@ -52,7 +52,10 @@ Example Response body
   "org_id": "dfjskgjhwio",
   "user_id": "da7f69fe-3834-47d8-b1f5-9801c04a7279",
   "user_name": "sung_liu",
-  "user_principal_name": "sung_liu@wibase.com",
+  "user_principal_name": "sung_liu@t3cloud003outlook.onmicrosoft.com
+",
+  "user_email":"sung_liu@wibase.com",
+  "user_phone":"886912345678",
   "created_at": "2018-12-19 09:26:03.478039",
   "last_login_date": "2018-12-19 09:26:03.478039",
   "licenses_expired": 0,
@@ -85,6 +88,8 @@ Example Response body
         "user_name": "SUNG",
         "user_id": "da7f69fe-3834-47d8-b1f5-9801c04a7279",
         "user_principal_name": "SUNG@t3cloud003outlook.onmicrosoft.com",
+        "user_email":"SUNG@wibase.com",
+        "user_phone":"886912345678",
         "created_at": "2018-12-19 09:26:03.478039",
         "last_login_date": "2018-12-19 09:26:03.478039",
         "is_manager": false
@@ -93,6 +98,8 @@ Example Response body
         "user_name": "Steven_Chen@Wibase.com",
         "user_id": "41dbb9ed-78a9-4b17-bf0d-36f515288ae6",
         "user_principal_name": "Steven_Chen_Wibase.com#EXT#@t3cloud003outlook.onmicrosoft.com",
+        "user_email":"Steven_Chen@Wibase.com",
+        "user_phone":"886912345678",
         "created_at": "2018-12-19 09:26:03.478039",
         "last_login_date": "2018-12-19 09:26:03.478039",
         "is_manager": true
@@ -101,7 +108,7 @@ Example Response body
 }
 ```
 
-**02-04** Register new user into Organization.
+**02-04** Register new user into Organization by manager.
 ```
 [POST] /api/v1/orgs/:org_id/user/
 ```
@@ -128,14 +135,15 @@ Example Response body
 
 **02-05** Update user info.
 ```
-[POST] /api/v1/orgs/:org_id/user/:user_id
+[PATCH] /api/v1/orgs/:org_id/user/:user_id
 ```
 
 Example Request Body
 ```json
 {
-  "user_principal_name":"stanely@wibase.com",
-  "phone_number":"0912345678"
+  "user_email":"stanely@wibase.com",
+  "user_phone":"886912345678",
+  "is_manager":true
 }
 ```
 
@@ -144,7 +152,9 @@ Example Response body
 {
   "user_name": "stanely",
   "user_id": "da7f69fe-3834-47d8-b1f5-9801c04a7279",
-  "user_principal_name":"stanely@wibase.com",
+  "user_principal_name":"stanely@t3cloud003outlook.onmicrosoft.com",
+  "user_email":"stanely@Wibase.com",
+  "user_phone":"886912345678",
   "created_at": "2018-12-19 09:26:03.478039",
   "last_login_date": "",
   "is_active": true,
@@ -360,7 +370,7 @@ Example Response body
 **04-02** Modify a device basic information.
 
 ```
-[POST] /v1/devices/:iamdeivceid/
+[PATCH] /v1/devices/:iamdeivceid/
 ```
 
 Example Request Body
