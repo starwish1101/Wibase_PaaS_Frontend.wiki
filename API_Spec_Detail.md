@@ -80,8 +80,8 @@ Action item:
 - `Check group exist`
 - `Update "is_active" value to "true" after verify user_email and user_phone`
 - `Update user info to Azure AAD & database`
-- `When group not exist & Request Body is_manager true 
-	* `"Create group"`
+- `When group not exist & Request Body "is_manager" value is "true"`
+	* `Create group`
 	* `Update "is_manager" value to "true"`
 
 **02-06** Delete user from Organization.
