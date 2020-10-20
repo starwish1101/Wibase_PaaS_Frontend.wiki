@@ -28,8 +28,9 @@ Action item:
 - Check the access token exist at session cookie
 - Get organization information from azure by access token
 - Get organization information from database
+- `Check is_manager permission`
 - `Update information to database`
-`(if OOBE, than insert created_at, status, org_id, organization, licenses_expired... to database, ref the database table)`
+`(if organization not exist, than insert created_at, status, org_id, organization, licenses_expired... to database, ref the database table)`
 
 ### **02-02** Get user information from PaaS.
 ```
@@ -39,6 +40,7 @@ Action item:
 - Check the access token exist at session cookie
 - Get user information from azure by access token
 - Get user information from database
+- `Check user & group exist, user not exist than create, group not exist than API 02-05`
 - `Update information to database`
 - `Replace "last_login_date"`
 `(if OOBE, than insert created_at, org_id, organization... to database, ref the database table)`
@@ -49,33 +51,38 @@ Action item:
 ```
 Action item:
 - Check the access token exist at session cookie
-- Get organization information from azure by access token
-- Get organization information from database
+- Get organization information & group information from azure by access token
+- Get organization information & group information from database
+- `Check is_manager permission`
 - `Get all user information from database
 (if OOBE, than insert created_at, status, org_mail, org_id, organization... to database, ref the database table)`
 
-**02-04** Register new user into Organization.
+**02-04** Register new user into Organization by manager.
 ```
 [POST] /api/v1/orgs/:org_id/user/
 ```
 Action item:
 - Check the access token exist at session cookie
-- Get organization information from azure by access token
-- Get organization information from database
+- Get organization information & group information from azure by access token
+- Get organization information & group information from database
+- `Check is_manager permission`
 - `Create user at Azure AAD org_id's group`
 - `Save user info into db without pwd that from Azure`
 
 **02-05** Update user info.
 ```
-[POST] /api/v1/orgs/:org_id/user/:user_id
+[PATCH] /api/v1/orgs/:org_id/user/:user_id
 ```
 Action item:
 - Check the access token exist at session cookie
 - Get organization information from azure by access token
 - Get organization information from database
-- `Update user info to Azure AAD`
-- `Save user info into db`
-- `Update "is_active" value to "true"`
+- `Check group exist`
+- `Update "is_active" value to "true" after verify user_email and user_phone`
+- `Update user info to Azure AAD & database`
+- `When group not exist & Request Body is_manager true 
+	* `"Create group"`
+	* `Update "is_manager" value to "true"`
 
 **02-06** Delete user from Organization.
 ```
@@ -85,8 +92,8 @@ Action item:
 - Check the access token exist at session cookie
 - Get organization information from azure by access token
 - Get organization information from database
-- `Delete user info from Azure AAD`
-- `Delete user info from db`
+- `Check is_manager permission`
+- `Delete user info from Azure AAD and database`
 
 ### **03-01** Retrieve all devices basic information and device connection information from Azure IoT Hub
 
@@ -134,7 +141,7 @@ Action item:
 ### **04-02** Modify a device basic information.
 
 ```
-[POST] /v1/devices/:iamdeivceid/
+[PATCH] /v1/devices/:iamdeivceid/
 ```
 Action item:
 - Check the access token exist at session cookie
