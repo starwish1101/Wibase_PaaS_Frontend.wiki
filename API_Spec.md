@@ -218,7 +218,8 @@ Example Response body
           [
             {
               "key": "SmartFactory",
-              "value": "true"
+              "value": "true",
+              "is_data_bucket":true
             },
           ],
       },
@@ -244,7 +245,8 @@ Example Response body
           [
             {
               "key": "FOTA",
-              "value": "true"
+              "value": "true",
+              "is_data_bucket":true
             },
           ],
       }
@@ -274,11 +276,17 @@ Example Request Body
     [ 
       {
         "key": "SmartFactory",
-        "value": "true"
+        "value": "true",
+        "is_data_bucket":true
       },
       {
         "key":"FOTA",
-        "value":"true"
+        "value":"true",
+        "is_data_bucket":true
+      },
+      {
+        "key": "ota_version",
+        "value": "1",
       }
     ],
 }
@@ -310,11 +318,18 @@ Example Response body
         [ 
           {
             "key": "SmartFactory",
-            "value": "true"
+            "value": "true",
+            "is_data_bucket":true
           },
           {
             "key":"FOTA",
-            "value":"true"
+            "value":"true",
+            "is_data_bucket":true
+          },
+          {
+            "key": "ota_version",
+            "value": "1",
+            "is_data_bucket":false
           }
         ],
     }
@@ -352,15 +367,18 @@ Example Response body
         [
           {
             "key": "SmartFactory",
-            "value": true
+            "value": "true",
+            "is_data_bucket":true
           },
           {
             "key": "FOTA",
-            "value": true
+            "value": "true",
+            "is_data_bucket":true
           },
           {
             "key": "ota_version",
-            "value": 1
+            "value": "1",
+            "is_data_bucket":false
           }
         ],
     }
@@ -415,15 +433,18 @@ Example Response body
         [
           {
             "key": "SmartFactory",
-            "value": true
+            "value": "true",
+            "is_data_bucket":true
           },
           {
             "key": "FOTA",
-            "value": true
+            "value": "true",
+            "is_data_bucket":true
           },
           {
             "key": "ota_version",
-            "value": 1
+            "value": "1",
+            "is_data_bucket":false
           }
         ],
     }
@@ -462,7 +483,8 @@ Example Response body
  "labels":
     {
       "key": "iamlabelkey",
-      "value": "iamlabelvalue"
+      "value": "iamlabelvalue",
+      "is_data_bucket":true
     }
 }
 ```
