@@ -73,9 +73,7 @@ Example Response body
   "paging": 
     {
       "after_cursor": "XdjopSK4",
-      "before_cursor": null,
       "next_link": "https://api.paas.wibase.cloud/api/v1/orgs?limit=10&afterCursor=XdjopSK4",
-      "previous_link": null
     },
   "metadata": 
     {
